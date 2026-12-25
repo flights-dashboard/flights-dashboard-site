@@ -4,13 +4,6 @@ const esc = (value) =>
 /** Replaces {name} in a text with the given HTML (already escaped by the caller). */
 const fill = (text, values) => esc(text).replace(/\{(\w+)\}/g, (_, name) => values[name] ?? '')
 
-const IMAGES = {
-  map: { src: 'traffic-map', width: 1600, height: 1455 },
-  phases: { src: 'flight-phases', width: 1600, height: 1400 },
-  journey: { src: 'flight-journey', width: 1600, height: 1718 },
-  journeyPhone: { src: 'flight-journey-phone', width: 600, height: 1299 },
-}
-
 // Negotiates the language of `/` like the app: saved choice, then the browser languages, then English.
 // Chinese: traditional tags (zh-Hant, zh-TW, zh-HK, zh-MO) do not map to Simplified Chinese.
 const redirectScript = (config) => {
@@ -28,24 +21,21 @@ if(t&&P[t]){location.replace('/'+P[t]+'/')}
 }catch(e){}})();`
 }
 
-const saveScript = `document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-language]');if(!a)return;try{localStorage.setItem('fd.language',a.getAttribute('data-language'))}catch(x){}});`
+const scripts = `document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-view]');if(!b)return;var box=b.closest('.zoom');box.querySelectorAll('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});box.querySelectorAll('[data-img]').forEach(function(x){x.hidden=x.dataset.img!==b.dataset.view})});
+document.addEventListener('change',function(e){var s=e.target;if(!s.matches||!s.matches('[data-lang]'))return;var o=s.selectedOptions[0];try{localStorage.setItem('fd.language',o.dataset.tag)}catch(x){}location.href=o.value});`
 
 export function renderPage({ config, language, texts, releases, notFound = false }) {
   const t = (key, values) => fill(texts[key], values ?? {})
   const plain = (key) => esc(texts[key])
   const base = (l) => `${config.origin}/${l.path ? `${l.path}/` : ''}`
-  const asset = (path) => `/${path}`
   const home = config.languages[0]
-  const link = ([name, href]) => `<a href="${esc(href)}" rel="noopener">${esc(name)}</a>`
+  const link = ([name, href]) => `<a href="${esc(href)}">${esc(name)}</a>`
   const c = config.credits
   const year = new Date().getFullYear()
   const hasReleases = releases.length > 0
-
-  const image = (key, altKey, extra = '') => {
-    const { src, width, height } = IMAGES[key]
-    return `<img src="${asset(`img/${src}.webp`)}" width="${width}" height="${height}" alt="${plain(altKey)}" loading="lazy" decoding="async"${extra}>`
-  }
-  const points = (prefixKey) => `<ul class="points">${[1, 2, 3].map((n) => `<li>${plain(`${prefixKey}.p${n}`)}</li>`).join('')}</ul>`
+  const img = (name, w, h, altKey, extra = '') => `<img src="/img/${name}.webp" alt="${altKey ? plain(altKey) : ''}" width="${w}" height="${h}"${extra}>`
+  const lazy = ' loading="lazy"'
+  const leg = (cls, titleKey, keys) => `<div class="leg ${cls}"><h3>${plain(titleKey)}</h3><ol>${keys.map((k) => `<li>${plain(`phase.${k}`)}</li>`).join('')}</ol></div>`
 
   const alternates = [
     ...config.languages.map((l) => `<link rel="alternate" hreflang="${l.tag}" href="${base(l)}">`),
@@ -55,34 +45,16 @@ export function renderPage({ config, language, texts, releases, notFound = false
     .filter((l) => l.tag !== language.tag)
     .map((l) => `<meta property="og:locale:alternate" content="${l.og}">`)
     .join('\n  ')
-  const ogImage = `${config.origin}/brand/og-image.png`
-
-  const languageMenu = `
-      <details class="language">
-        <summary aria-label="${plain('a11y.language')}"><span aria-hidden="true">${esc(language.short)}</span></summary>
-        <ul>${config.languages
-          .map(
-            (l) =>
-              `<li><a href="/${l.path ? `${l.path}/` : ''}" hreflang="${l.tag}" lang="${l.tag}" data-language="${l.tag}"${l.tag === language.tag ? ' aria-current="true"' : ''}>${esc(l.name)}</a></li>`,
-          )
-          .join('')}</ul>
-      </details>`
 
   const releaseSection = hasReleases
-    ? `
-    <section class="section" id="whats-new" aria-labelledby="news-title">
-      <div class="wrap narrow">
-        <h2 id="news-title">${plain('news.title')}</h2>
-        ${releases
-          .map(
-            (r) => `<article class="release">
-          <h3>${t('news.version', { version: esc(r.version) })} <time datetime="${esc(r.date)}">${esc(r.date)}</time></h3>
-          <ul>${r.notes[language.tag].map((note) => `<li>${esc(note)}</li>`).join('')}</ul>
-        </article>`,
-          )
-          .join('\n        ')}
-      </div>
-    </section>`
+    ? `<section class="news wrap" id="news"><h2>${plain('news.title')}</h2>
+${releases
+  .map(
+    (r) => `  <article><h3>${t('news.version', { version: esc(r.version) })} <time datetime="${esc(r.date)}">${esc(r.date)}</time></h3>
+  <ul>${r.notes[language.tag].map((note) => `<li>${esc(note)}</li>`).join('')}</ul></article>`,
+  )
+  .join('\n')}
+</section>`
     : ''
 
   return `<!DOCTYPE html>
@@ -92,14 +64,14 @@ export function renderPage({ config, language, texts, releases, notFound = false
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${plain('meta.title')}</title>
   <meta name="description" content="${plain('meta.description')}">
-  <meta name="theme-color" content="#3f97e0">
+  <meta name="theme-color" content="#2f8fdd">
   ${notFound ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${base(language)}">\n  ${alternates}`}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Flights Dashboard">
   <meta property="og:title" content="${plain('meta.title')}">
   <meta property="og:description" content="${plain('meta.description')}">
   <meta property="og:url" content="${base(language)}">
-  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image" content="${config.origin}/brand/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${plain('meta.ogAlt')}">
@@ -110,7 +82,7 @@ export function renderPage({ config, language, texts, releases, notFound = false
   <link rel="icon" href="/brand/favicon-96x96.png" sizes="96x96" type="image/png">
   <link rel="shortcut icon" href="/brand/favicon.ico">
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/josefin-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/josefin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
   <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
@@ -123,90 +95,91 @@ export function renderPage({ config, language, texts, releases, notFound = false
   ${language.path === '' && !notFound ? `<script>${redirectScript(config)}</script>` : ''}
 </head>
 <body>
-  <a class="skip" href="#main">${plain('a11y.skip')}</a>
-  <header class="top">
-    <div class="sky" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span></div>
-    <div class="wrap bar">
-      <a class="brand" href="/${language.path ? `${language.path}/` : ''}"><img src="/brand/home-lockup.png" width="1566" height="522" alt="Flights Dashboard"></a>
-      <nav aria-label="${plain('a11y.mainNav')}">
-        <a href="#features">${plain('nav.features')}</a>
-        ${hasReleases ? `<a href="#whats-new">${plain('nav.whatsNew')}</a>` : ''}
-      </nav>
-      ${languageMenu}
-      <a class="button small" href="${esc(config.appUrl)}">${plain('nav.openMap')}</a>
+<a class="skip" href="#main">${plain('a11y.skip')}</a>
+<header class="top">
+  <a class="brand" href="/${language.path ? `${language.path}/` : ''}"><img src="/img/lockup.webp" alt="Flights Dashboard" width="168" height="56"></a>
+  <nav aria-label="${plain('a11y.mainNav')}">
+    <a href="#features">${plain('nav.features')}</a>
+    ${hasReleases ? `<a href="#news">${plain('nav.whatsNew')}</a>` : ''}
+    <label class="lang"><span class="sr">${plain('a11y.language')}</span><select data-lang aria-label="${plain('a11y.language')}">${config.languages
+      .map((l) => `<option value="/${l.path ? `${l.path}/` : ''}" data-tag="${l.tag}" lang="${l.tag}"${l.tag === language.tag ? ' selected' : ''}>${esc(l.name)}</option>`)
+      .join('')}</select></label>
+    <a class="btn small" href="${esc(config.appUrl)}">${plain('nav.openMap')}</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero">
+  <img class="plane" src="/img/plane.webp" alt="" width="640" height="194">
+  <div class="wrap">
+    <h1>${plain('hero.title')}</h1>
+    <p>${plain('hero.text')}</p>
+    <p class="actions"><a class="btn" href="${esc(config.appUrl)}">${plain('nav.openMap')}</a><a class="more" href="#features">${plain('hero.more')}</a></p>
+    <figure class="screen big">${img('hero', 1280, 772, 'hero.alt', ' fetchpriority="high"')}</figure>
+  </div>
+</section>
+
+<section class="feature wrap" id="features">
+  <div class="text">
+    <h2>${plain('map.title')}</h2><p>${plain('map.text')}</p>
+    <ul><li>${plain('map.p1')}</li><li>${plain('map.p2')}</li><li>${plain('map.p3')}</li></ul>
+  </div>
+  <div class="media zoom">
+    <div class="seg" role="group"><button type="button" data-view="world" aria-pressed="false">${plain('map.world')}</button><button type="button" data-view="spain" aria-pressed="true">${plain('map.spain')}</button></div>
+    <figure class="screen">${img('map-world', 1232, 610, 'map.altWorld', ' data-img="world" hidden').replace('<img ', '<img ')}${img('map-spain', 1232, 610, 'map.altSpain', ' data-img="spain"')}</figure>
+  </div>
+</section>
+
+<section class="phases">
+  <div class="wrap">
+    <div class="text center"><h2>${plain('phases.title')}</h2><p>${plain('phases.text')}</p></div>
+    <div class="track">
+      ${leg('dep', 'phases.departing', ['gate', 'pushback', 'taxiOut', 'takeoff'])}
+      ${leg('enr', 'phases.enroute', ['climb', 'cruise', 'descent'])}
+      ${leg('arr', 'phases.arriving', ['approach', 'landing', 'taxiIn', 'completed'])}
     </div>
-  </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1 id="hero-title">${plain('hero.title')}</h1>
-          <p class="lead">${plain('hero.text')}</p>
-          <p class="actions"><a class="button" href="${esc(config.appUrl)}">${plain('hero.cta')}</a> <a class="ghost" href="#features">${plain('hero.more')}</a></p>
-        </div>
-        <figure class="shot hero-shot">${image('map', 'hero.alt').replace('loading="lazy" ', '').replace('<img ', '<img fetchpriority="high" ')}</figure>
-      </div>
-      <img class="plane" src="/brand/plane.svg" width="400" height="120" alt="" aria-hidden="true">
-    </section>
+    <figure class="screen">${img('phases', 1280, 664, 'phases.alt', lazy)}</figure>
+  </div>
+</section>
 
-    <section class="section" id="features" aria-labelledby="features-title">
-      <div class="wrap">
-        <h2 id="features-title" class="center">${plain('features.title')}</h2>
+<section class="journey">
+  <div class="wrap feature">
+    <div class="media duo">
+      <figure class="screen">${img('journey', 1280, 662, 'journey.alt', lazy)}</figure>
+      <figure class="phone">${img('phone-journey', 692, 1498, 'journey.altPhone', lazy)}</figure>
+    </div>
+    <div class="text">
+      <h2>${plain('journey.title')}</h2><p>${plain('journey.text')}</p>
+      <ul><li>${plain('journey.p1')}</li><li>${plain('journey.p2')}</li><li>${plain('journey.p3')}</li></ul>
+    </div>
+  </div>
+</section>
 
-        <article class="feature" aria-labelledby="map-title">
-          <div class="feature-copy"><h3 id="map-title">${plain('map.title')}</h3><p>${plain('map.text')}</p>${points('map')}</div>
-          <figure class="shot">${image('map', 'map.alt')}</figure>
-        </article>
+<section class="anywhere wrap">
+  <figure class="phone">${img('phone-map', 692, 1498, 'anywhere.altPhone', lazy)}</figure>
+  <div>
+    <h2>${plain('anywhere.title')}</h2>
+    <dl><dt>${plain('anywhere.screens.title')}</dt><dd>${plain('anywhere.screens.text')}</dd><dt>${plain('anywhere.languages.title')}</dt><dd>${plain('anywhere.languages.text')}</dd><dt>${plain('anywhere.freshness.title')}</dt><dd>${plain('anywhere.freshness.text')}</dd></dl>
+  </div>
+</section>
 
-        <article class="feature flip" aria-labelledby="phases-title">
-          <div class="feature-copy"><h3 id="phases-title">${plain('phases.title')}</h3><p>${plain('phases.text')}</p>${points('phases')}</div>
-          <figure class="shot">${image('phases', 'phases.alt')}</figure>
-        </article>
-
-        <article class="feature" aria-labelledby="journey-title">
-          <div class="feature-copy"><h3 id="journey-title">${plain('journey.title')}</h3><p>${plain('journey.text')}</p>${points('journey')}</div>
-          <div class="shots">
-            <figure class="shot">${image('journey', 'journey.alt')}</figure>
-            <figure class="shot phone">${image('journeyPhone', 'journey.altPhone')}</figure>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section tint" aria-labelledby="everywhere-title">
-      <div class="wrap">
-        <h2 id="everywhere-title" class="center">${plain('everywhere.title')}</h2>
-        <div class="cards">
-          ${['screens', 'languages', 'freshness']
-            .map((k) => `<div class="card"><h3>${plain(`everywhere.${k}.title`)}</h3><p>${plain(`everywhere.${k}.text`)}</p></div>`)
-            .join('\n          ')}
-        </div>
-      </div>
-    </section>
 ${releaseSection}
-    <section class="section center-cta" aria-labelledby="cta-title">
-      <div class="wrap narrow center">
-        <h2 id="cta-title">${plain('cta.title')}</h2>
-        <p>${plain('cta.text')}</p>
-        <p><a class="button" href="${esc(config.appUrl)}">${plain('hero.cta')}</a></p>
-      </div>
-    </section>
-  </main>
-  <footer class="foot">
-    <div class="wrap">
-      <h2>${plain('footer.credits')}</h2>
-      <p>${t('footer.maps', { openfreemap: link(c.openfreemap), openmaptiles: link(c.openmaptiles), osm: link([texts['footer.maps.osm'], c.osm[1]]) })}</p>
-      <p>${t('footer.data', { opensky: link(c.opensky), flyitalyadsb: link(c.flyitalyadsb), airlabs: link(c.airlabs) })}</p>
-      <p>${plain('footer.coverage')}</p>
-      <ul class="links">
-        <li><a href="mailto:${esc(config.feedbackEmail)}">${plain('footer.feedback')}</a></li>
-        <li><a href="${esc(config.kofiUrl)}" rel="noopener">${plain('footer.support')}</a></li>
-        <li><a href="${esc(config.xUrl)}" rel="noopener">${plain('footer.x')}</a></li>
-      </ul>
-      <p class="copy">${t('footer.copyright', { year })}</p>
-    </div>
-  </footer>
-  <script>${saveScript}</script>
+<section class="end wrap">
+  <img src="/img/logo-emblem.svg" alt="" width="112" height="112">
+  <h2>${plain('end.title')}</h2><p>${plain('end.text')}</p>
+  <a class="btn" href="${esc(config.appUrl)}">${plain('nav.openMap')}</a>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong>${plain('credits.title')}</strong>
+      <p>${plain('credits.maps')} ${link(c.openfreemap)}, ${link(c.openmaptiles)}, ${link(c.osm)}</p>
+      <p>${t('credits.data', { opensky: link(c.opensky), flyitalyadsb: link(c.flyitalyadsb), airlabs: link(c.airlabs) })}</p></div>
+    <p>${plain('credits.coverage')}</p>
+    <p class="links"><a href="mailto:${esc(config.feedbackEmail)}">${plain('footer.feedback')}</a><a href="${esc(config.kofiUrl)}">${plain('footer.support')}</a><a href="${esc(config.xUrl)}">@flights_dash</a></p>
+    <p>${t('footer.copyright', { year })}</p>
+  </div>
+</footer>
+<script>${scripts}</script>
 </body>
 </html>
 `

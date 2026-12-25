@@ -30,9 +30,11 @@ The "What's new" section and its menu link are hidden until `content/releases/<v
 
 Notes must be a user-facing summary reviewed by a person: the technical release notes link to private repositories and must not be published as they are.
 
-## Screenshots
+## Design and screenshots
 
-`public/img/*.webp` come from the design references of the app repository, resized. They are not an exact capture of the current app: replace them with real captures when convenient (automatic capture is out of scope). The phone screenshot of Flight Journey still has Spanish copy.
+The page follows the design proposal in the app repository, `docs/design/website/website-preview.html` (layout, styles, texts in the five languages, images and fonts come from it). The screenshots in `public/img/` were taken from flights-dashboard.com on 2026-12-26 (FE 0.27.2) with the UI in English; replace them with fresh captures when the app changes (automatic capture is out of scope).
+
+Added to the design: the flight data providers in the credits (the design says they were not included yet), a language-aware `/`, and the "What's new" block hidden until there is a release file.
 
 ## Hosting
 

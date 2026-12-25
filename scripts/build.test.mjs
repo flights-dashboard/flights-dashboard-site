@@ -64,7 +64,7 @@ test('shows What\'s new only with releases and requires every language', async (
   const dir = await sandbox()
   try {
     build(dir)
-    assert.doesNotMatch(await readFile(join(dir, 'dist/index.html'), 'utf8'), /id="whats-new"/)
+    assert.doesNotMatch(await readFile(join(dir, 'dist/index.html'), 'utf8'), /id="news"/)
     const release = { version: '0.28.0', date: '2026-12-01', notes: { en: ['a'], es: ['a'], fr: ['a'], ja: ['a'] } }
     await writeFile(join(dir, 'content/releases/0.28.0.json'), JSON.stringify(release))
     const failed = build(dir)
@@ -73,7 +73,7 @@ test('shows What\'s new only with releases and requires every language', async (
     release.notes['zh-Hans'] = ['a']
     await writeFile(join(dir, 'content/releases/0.28.0.json'), JSON.stringify(release))
     assert.equal(build(dir).status, 0)
-    assert.match(await readFile(join(dir, 'dist/index.html'), 'utf8'), /id="whats-new"/)
+    assert.match(await readFile(join(dir, 'dist/index.html'), 'utf8'), /id="news"/)
   } finally {
     await rm(dir, { recursive: true, force: true })
   }

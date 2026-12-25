@@ -15,7 +15,7 @@
   "credits": {
     "openfreemap": ["OpenFreeMap", "https://openfreemap.org/"],
     "openmaptiles": ["© OpenMapTiles", "https://openmaptiles.org/"],
-    "osm": ["OSM", "https://www.openstreetmap.org/copyright"],
+    "osm": ["© OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
     "opensky": ["OpenSky Network", "https://opensky-network.org/"],
     "flyitalyadsb": ["FlyItalyADSB", "https://flyitalyadsb.com/"],
     "airlabs": ["AirLabs", "https://airlabs.co/"]
