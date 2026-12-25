@@ -1,0 +1,40 @@
+<svg width="400" height="120" viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="fuselage">
+      <path d="M40 66 Q40 56 60 55 L120 54 Q135 40 160 40 L200 40 Q215 44 225 54 L330 56 Q380 58 392 68 Q380 78 340 79 L70 79 Q45 78 40 66 Z"/>
+    </clipPath>
+  </defs>
+  <!-- far stabilizer and tail fin -->
+  <path d="M52 62 L22 76 L44 76 L92 64 Z" fill="#c9d6e6"/>
+  <path d="M38 58 L20 12 L44 12 L96 56 Z" fill="#ffffff" stroke="#8aa4c4" stroke-width="1"/>
+  <path d="M26 28 L22 14 L43 14 L52 28 Z" fill="#1d4f9f"/>
+  <path d="M30 36 L26 28 L52 28 L58 36 Z" fill="#4db3ea"/>
+  <!-- wing (swept back) -->
+  <path d="M196 66 L122 104 L156 104 L262 70 Z" fill="#dce5f0" stroke="#8aa4c4" stroke-width="1"/>
+  <!-- engines -->
+  <rect x="176" y="84" width="34" height="13" rx="6" fill="#e9eef5" stroke="#8aa4c4" stroke-width="1"/>
+  <rect x="176" y="86" width="7" height="9" rx="3" fill="#2a4a78"/>
+  <rect x="228" y="80" width="30" height="11" rx="5" fill="#e9eef5" stroke="#8aa4c4" stroke-width="1"/>
+  <rect x="228" y="82" width="6" height="7" rx="3" fill="#2a4a78"/>
+  <!-- fuselage -->
+  <path d="M40 66 Q40 56 60 55 L120 54 Q135 40 160 40 L200 40 Q215 44 225 54 L330 56 Q380 58 392 68 Q380 78 340 79 L70 79 Q45 78 40 66 Z" fill="#ffffff"/>
+  <g clip-path="url(#fuselage)">
+    <rect x="30" y="71" width="370" height="10" fill="#8dbbea"/>
+    <rect x="30" y="64" width="370" height="3.5" fill="#1d4f9f"/>
+    <rect x="30" y="67.5" width="370" height="2.5" fill="#4db3ea"/>
+    <path d="M360 50 L400 50 L400 90 L372 90 Q382 70 360 50 Z" fill="#dfe9f5"/>
+  </g>
+  <path d="M40 66 Q40 56 60 55 L120 54 Q135 40 160 40 L200 40 Q215 44 225 54 L330 56 Q380 58 392 68 Q380 78 340 79 L70 79 Q45 78 40 66 Z" stroke="#8aa4c4" stroke-width="1.2"/>
+  <!-- windows -->
+  <path d="M334 58 L352 58.5 L358 61 L338 61 Z" fill="#23406b"/>
+  <g fill="#9db4d0">
+    <rect x="236" y="58" width="3" height="3" rx="1"/><rect x="246" y="58" width="3" height="3" rx="1"/>
+    <rect x="256" y="58" width="3" height="3" rx="1"/><rect x="266" y="58" width="3" height="3" rx="1"/>
+    <rect x="276" y="58" width="3" height="3" rx="1"/><rect x="286" y="58" width="3" height="3" rx="1"/>
+    <rect x="296" y="58" width="3" height="3" rx="1"/><rect x="306" y="58" width="3" height="3" rx="1"/>
+    <rect x="316" y="58" width="3" height="3" rx="1"/>
+    <rect x="140" y="47" width="3" height="3" rx="1"/><rect x="150" y="47" width="3" height="3" rx="1"/>
+    <rect x="160" y="47" width="3" height="3" rx="1"/><rect x="170" y="47" width="3" height="3" rx="1"/>
+    <rect x="180" y="47" width="3" height="3" rx="1"/>
+  </g>
+</svg>

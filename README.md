@@ -1,0 +1,41 @@
+# Flights Dashboard site
+
+Static informative website of [Flights Dashboard](https://flights-dashboard.com): what the project is, its three main features and a link to the live app. Published at <https://about.flights-dashboard.com>.
+
+This repository is **public** on purpose (GitHub Pages on the Free plan). Do not commit secrets, internal URLs or links to private repositories.
+
+## Use
+
+```sh
+npm run build     # writes dist/
+npm test          # build checks (languages, hreflang, release notes)
+npm run preview   # build and serve dist/ on http://localhost:4173/
+```
+
+No dependencies: Node 20+ only. The generator is `scripts/build.mjs`, the page is `src/page.mjs`, the styles `src/site.css`.
+
+## Languages
+
+`en` (reference), `es`, `fr`, `ja`, `zh-Hans`, in `content/locales/<tag>.json`. URLs: `/`, `/es/`, `/fr/`, `/ja/`, `/zh/`. Only `/` redirects: it follows the app's rule (saved choice, then browser languages, then English); the other URLs never redirect. The build fails if a language lacks a text or has an unknown one.
+
+Translation review status: **fr, ja and zh-Hans are pending review by a native speaker.** es and en are written by the project.
+
+## Release notes (not published yet)
+
+The "What's new" section and its menu link are hidden until `content/releases/<version>.json` exists:
+
+```json
+{ "version": "0.28.0", "date": "2026-12-01", "notes": { "en": ["..."], "es": ["..."], "fr": ["..."], "ja": ["..."], "zh-Hans": ["..."] } }
+```
+
+Notes must be a user-facing summary reviewed by a person: the technical release notes link to private repositories and must not be published as they are.
+
+## Screenshots
+
+`public/img/*.webp` come from the design references of the app repository, resized. They are not an exact capture of the current app: replace them with real captures when convenient (automatic capture is out of scope). The phone screenshot of Flight Journey still has Spanish copy.
+
+## Hosting
+
+GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main`. The custom domain comes from `dist/CNAME`, generated from `site.config.json`; the DNS `CNAME` record `about` → `flights-dashboard.github.io` is configured in Cloudflare.
+
+The font is Josefin Sans (SIL Open Font License, see `public/fonts/LICENSE-josefin-sans.txt`), self-hosted.
