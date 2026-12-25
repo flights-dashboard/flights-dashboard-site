@@ -172,8 +172,7 @@ ${releaseSection}
 <footer>
   <div class="wrap">
     <div><strong>${plain('credits.title')}</strong>
-      <p>${plain('credits.maps')} ${link(c.openfreemap)}, ${link(c.openmaptiles)}, ${link(c.osm)}</p>
-      <p>${t('credits.data', { opensky: link(c.opensky), flyitalyadsb: link(c.flyitalyadsb), airlabs: link(c.airlabs) })}</p></div>
+      <p>${plain('credits.maps')} ${link(c.openfreemap)}, ${link(c.openmaptiles)}, ${link(c.osm)}</p></div>
     <p>${plain('credits.coverage')}</p>
     <p class="links"><a href="mailto:${esc(config.feedbackEmail)}">${plain('footer.feedback')}</a><a href="${esc(config.kofiUrl)}">${plain('footer.support')}</a><a href="${esc(config.xUrl)}">@flights_dash</a></p>
     <p>${t('footer.copyright', { year })}</p>

@@ -62,6 +62,5 @@
   "credits.coverage": "Coverage depends on public flight data, so some aircraft may be missing. Not for navigation. Screenshots show the app in English.",
   "footer.feedback": "Send feedback",
   "footer.support": "Support the project",
-  "footer.copyright": "© {year} Flights Dashboard",
-  "credits.data": "Flight positions come from open and community networks: {opensky} and {flyitalyadsb}, completed with {airlabs}."
+  "footer.copyright": "© {year} Flights Dashboard"
 }

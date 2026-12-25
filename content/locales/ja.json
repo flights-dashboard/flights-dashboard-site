@@ -62,6 +62,5 @@
   "credits.coverage": "公開されている運航データに基づくため、表示されない機体があります。航法には使用しないでください。 画面写真は英語版のものです。",
   "footer.feedback": "フィードバックを送る",
   "footer.support": "プロジェクトを支援",
-  "footer.copyright": "© {year} Flights Dashboard",
-  "credits.data": "フライトの位置情報は、オープンなコミュニティのネットワークから取得しています：{opensky} と {flyitalyadsb}。{airlabs} で補完しています。"
+  "footer.copyright": "© {year} Flights Dashboard"
 }

@@ -62,6 +62,5 @@
   "credits.coverage": "覆盖范围取决于公开航班数据，部分航空器可能缺失。请勿用于导航。 截图为英文版应用。",
   "footer.feedback": "发送反馈",
   "footer.support": "支持本项目",
-  "footer.copyright": "© {year} Flights Dashboard",
-  "credits.data": "航班位置来自开放的社区网络：{opensky} 和 {flyitalyadsb}，并由 {airlabs} 补充。"
+  "footer.copyright": "© {year} Flights Dashboard"
 }
