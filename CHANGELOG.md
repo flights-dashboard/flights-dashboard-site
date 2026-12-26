@@ -1,0 +1,10 @@
+# Changelog
+
+All notable changes to this project are documented in this file, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased] [0.1.0-SNAPSHOT] - ?-?-2026
+
+### Added
+
+- Informative single-page website in five languages (en, es, fr, ja, zh-Hans), one URL each, with canonical and `hreflang`, `robots.txt`, `sitemap.xml` and Open Graph image ([flights-dashboard-ui#518](https://github.com/flights-dashboard/flights-dashboard-ui/issues/518)).
+- Build and deploy to GitHub Pages with GitHub Actions; the build fails when a language misses a text.

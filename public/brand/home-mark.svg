@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F8FDD" />
+      <stop offset=".6" stop-color="#7EC3F0" />
+      <stop offset="1" stop-color="#CBE9FA" />
+    </linearGradient>
+    <radialGradient id="globeD" cx=".35" cy=".3" r=".85">
+      <stop offset="0" stop-color="#3F9BE0" />
+      <stop offset="1" stop-color="#0B2E5C" />
+    </radialGradient>
+    <clipPath id="clipD">
+      <rect width="400" height="400" rx="92" />
+    </clipPath>
+    <clipPath id="clipGMD">
+      <circle cx="200" cy="190" r="122" />
+    </clipPath>
+    <g id="cloudD">
+      <circle cx="8" cy="-6" r="10" />
+      <circle cx="24" cy="-16" r="18" />
+      <circle cx="50" cy="-30" r="26" />
+      <circle cx="82" cy="-18" r="20" />
+      <circle cx="104" cy="-8" r="14" />
+      <rect x="0" y="-14" width="112" height="18" rx="9" />
+    </g>
+    <g id="planeD">
+      <path d="M 6 -3 L -8 -26 L -13 -26 L -6 -3 Z" />
+      <path d="M 6 3 L -8 26 L -13 26 L -6 3 Z" />
+      <path d="M -16 -2 L -22 -11 L -25 -11 L -22 -2 Z" />
+      <path d="M -16 2 L -22 11 L -25 11 L -22 2 Z" />
+      <path d="M 22 0 C 22 -3 14 -4 8 -4 L -18 -3 C -22 -3 -24 -1 -24 0 C -24 1 -22 3 -18 3 L 8 4 C 14 4 22 3 22 0 Z" />
+    </g>
+  </defs>
+  <g clip-path="url(#clipD)">
+    <rect width="400" height="400" fill="url(#skyD)" />
+    <circle cx="200" cy="190" r="200" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="400" stroke-dasharray="78.54 78.54" />
+    <use href="#cloudD" fill="#9DD0F2" transform="translate(-20 366) scale(1.3)" />
+    <use href="#cloudD" fill="#9DD0F2" transform="translate(190 362) scale(1.4)" />
+    <use href="#cloudD" fill="#fff" transform="translate(-50 400) scale(1.5)" />
+    <use href="#cloudD" fill="#fff" transform="translate(110 408) scale(1.7)" />
+    <use href="#cloudD" fill="#fff" transform="translate(260 402) scale(1.5)" />
+  </g>
+  <g transform="rotate(-22 200 190)">
+    <path d="M 30 190 A 170 54 0 0 1 370 190" fill="none" stroke="#0B2E5C" stroke-width="5" stroke-linecap="round" />
+  </g>
+  <circle cx="200" cy="190" r="122" fill="url(#globeD)" />
+  <g clip-path="url(#clipGMD)" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2.6">
+    <ellipse cx="200" cy="190" rx="48" ry="122" />
+    <ellipse cx="200" cy="190" rx="90" ry="122" />
+    <line x1="200" y1="68" x2="200" y2="312" />
+    <path d="M 78 190 Q 200 214 322 190" />
+    <path d="M 86 130 Q 200 152 314 130" />
+    <path d="M 86 250 Q 200 274 314 250" />
+  </g>
+  <text x="200" y="228" text-anchor="middle" font-family="'Josefin Sans',sans-serif" font-weight="700" font-size="112" letter-spacing="4" fill="#fff">FD</text>
+  <g transform="rotate(-22 200 190)">
+    <path d="M 370 190 A 170 54 0 0 1 30 190" fill="none" stroke="#0B2E5C" stroke-width="5" stroke-linecap="round" />
+    <use href="#planeD" fill="#fff" stroke="#0B2E5C" stroke-width="2" stroke-linejoin="round" transform="translate(334 223.2) rotate(-22) scale(1.5)" />
+  </g>
+</svg>

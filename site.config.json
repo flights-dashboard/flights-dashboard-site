@@ -1,0 +1,59 @@
+{
+  "origin": "https://about.flights-dashboard.com",
+  "appUrl": "https://flights-dashboard.com/traffic-map",
+  "feedbackEmail": "feedback@flights-dashboard.com",
+  "kofiUrl": "https://ko-fi.com/flights_dashboard",
+  "xUrl": "https://x.com/flights_dash",
+  "fallbackLanguage": "en",
+  "languages": [
+    {
+      "tag": "en",
+      "path": "",
+      "name": "English",
+      "short": "EN",
+      "og": "en_US"
+    },
+    {
+      "tag": "es",
+      "path": "es",
+      "name": "Español",
+      "short": "ES",
+      "og": "es_ES"
+    },
+    {
+      "tag": "fr",
+      "path": "fr",
+      "name": "Français",
+      "short": "FR",
+      "og": "fr_FR"
+    },
+    {
+      "tag": "ja",
+      "path": "ja",
+      "name": "日本語",
+      "short": "JA",
+      "og": "ja_JP"
+    },
+    {
+      "tag": "zh-Hans",
+      "path": "zh",
+      "name": "简体中文",
+      "short": "ZH",
+      "og": "zh_CN"
+    }
+  ],
+  "credits": {
+    "openfreemap": [
+      "OpenFreeMap",
+      "https://openfreemap.org/"
+    ],
+    "openmaptiles": [
+      "© OpenMapTiles",
+      "https://openmaptiles.org/"
+    ],
+    "osm": [
+      "© OpenStreetMap contributors",
+      "https://www.openstreetmap.org/copyright"
+    ]
+  }
+}
