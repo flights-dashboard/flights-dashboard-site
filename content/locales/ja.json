@@ -59,7 +59,6 @@
   "end.text": "地図はリアルタイムです。国を選んで探索を始めましょう。",
   "credits.title": "クレジットとデータ提供元",
   "credits.maps": "地図データ:",
-  "credits.coverage": "公開されている運航データに基づくため、表示されない機体があります。航法には使用しないでください。 画面写真は英語版のものです。",
   "footer.feedback": "フィードバックを送る",
   "footer.support": "プロジェクトを支援",
   "footer.copyright": "© {year} Flights Dashboard"
