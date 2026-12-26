@@ -173,7 +173,6 @@ ${releaseSection}
   <div class="wrap">
     <div><strong>${plain('credits.title')}</strong>
       <p>${plain('credits.maps')} ${link(c.openfreemap)}, ${link(c.openmaptiles)}, ${link(c.osm)}</p></div>
-    <p>${plain('credits.coverage')}</p>
     <p class="links"><a href="mailto:${esc(config.feedbackEmail)}">${plain('footer.feedback')}</a><a href="${esc(config.kofiUrl)}">${plain('footer.support')}</a><a href="${esc(config.xUrl)}">@flights_dash</a></p>
     <p>${t('footer.copyright', { year })}</p>
   </div>

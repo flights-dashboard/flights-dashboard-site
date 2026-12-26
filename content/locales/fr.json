@@ -59,7 +59,6 @@
   "end.text": "La carte est en direct. Choisissez un pays et explorez.",
   "credits.title": "Crédits et sources de données",
   "credits.maps": "Données cartographiques:",
-  "credits.coverage": "La couverture dépend de données de vol publiques : certains avions peuvent manquer. Ne pas utiliser pour la navigation. Les captures montrent l'application en anglais.",
   "footer.feedback": "Envoyer un commentaire",
   "footer.support": "Soutenir le projet",
   "footer.copyright": "© {year} Flights Dashboard"

@@ -59,7 +59,6 @@
   "end.text": "地图实时更新。选择一个国家开始探索吧。",
   "credits.title": "鸣谢与数据来源",
   "credits.maps": "地图数据:",
-  "credits.coverage": "覆盖范围取决于公开航班数据，部分航空器可能缺失。请勿用于导航。 截图为英文版应用。",
   "footer.feedback": "发送反馈",
   "footer.support": "支持本项目",
   "footer.copyright": "© {year} Flights Dashboard"
