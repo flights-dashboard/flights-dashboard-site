@@ -6,7 +6,7 @@
   "description": "Static informative website of Flights Dashboard",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test scripts/",
+    "test": "node --test scripts/build.test.mjs",
     "preview": "node scripts/build.mjs && node scripts/serve.mjs"
   },
   "engines": { "node": ">=20" }
