@@ -31,7 +31,8 @@ export function renderPage({ config, language, texts, releases, notFound = false
   const home = config.languages[0]
   const link = ([name, href]) => `<a href="${esc(href)}">${esc(name)}</a>`
   const c = config.credits
-  const year = new Date().getFullYear()
+  // Set at build time, never earlier than 2027
+  const year = Math.max(new Date().getFullYear(), 2027)
   const hasReleases = releases.length > 0
   const img = (name, w, h, altKey, extra = '') => `<img src="/img/${name}.webp" alt="${altKey ? plain(altKey) : ''}" width="${w}" height="${h}"${extra}>`
   const lazy = ' loading="lazy"'
