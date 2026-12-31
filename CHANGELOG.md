@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file, following [Keep
 
 ### Changed
 
+- The footer has the grass of the app, is more compact and shows 2027 ([#5](https://github.com/flights-dashboard/flights-dashboard-site/pull/5)).
 - Footer no longer shows the coverage, navigation and screenshot-language note ([flights-dashboard-ui#518](https://github.com/flights-dashboard/flights-dashboard-ui/issues/518)).
 
 ### Added

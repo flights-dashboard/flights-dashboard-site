@@ -65,11 +65,21 @@ dt{font-weight:700;font-size:1.25rem;margin-top:1.4rem}
 .news{border-top:2px dashed #b9d8f2;padding-block:4rem;text-align:center}
 .news article{text-align:left;max-width:40rem;margin:1.5rem auto 0}
 .end{text-align:center;padding-block:3rem 6rem;display:grid;justify-items:center;gap:.8rem}
-footer{color:#f5efe0;background:var(--soil) url(/img/footer-soil.svg);position:relative;margin-top:16px;padding-block:2.5rem;font-size:.9rem}
-footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:16px;background:url(/img/footer-grass.svg) repeat-x left bottom/160px 16px}
-footer .wrap{display:grid;gap:.8rem}
-footer strong{color:#fff4d6;font-size:1.1rem}
-.links{display:flex;gap:1.5rem;flex-wrap:wrap}
+footer{color:#f5efe0;background:var(--soil) url(/img/footer-soil.svg);position:relative;margin-top:16px;padding-block:18px 10px;font-size:.9rem;line-height:1.45}
+/* The grass of the app footer: a 10 px band with patches of deeper and warmer green and a sheen that drifts across it */
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;pointer-events:none;
+background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,white 22%,transparent) 50%,transparent 100%),
+radial-gradient(ellipse 70px 100% at 14% 65%,#56701f 0%,transparent 100%),
+radial-gradient(ellipse 50px 100% at 47% 35%,#142c0b 0%,transparent 100%),
+radial-gradient(ellipse 90px 100% at 79% 70%,#56701f 0%,transparent 100%),
+linear-gradient(180deg,#4a8a2b 0%,#2f6219 45%,#1b3a0f 100%);
+background-size:260% 100%,100% 100%,100% 100%,100% 100%,100% 100%;background-repeat:no-repeat;
+box-shadow:inset 0 1px 0 color-mix(in srgb,white 50%,transparent),inset 0 -1px 0 rgb(0 0 0/.35),0 3px 6px rgb(0 0 0/.25);
+animation:grass-sheen 7s linear infinite}
+@keyframes grass-sheen{from{background-position:130% 0,0 0,0 0,0 0,0 0}to{background-position:-130% 0,0 0,0 0,0 0,0 0}}
+footer .wrap{display:grid}
+footer strong{color:#fff4d6;font-size:1rem}
+.links{display:flex;column-gap:1.5rem;flex-wrap:wrap}
 @media(max-width:860px){
 .feature,.journey .feature{grid-template-columns:1fr;gap:2.2rem;padding-block:4rem}
 .journey .text{order:-1}
@@ -80,4 +90,4 @@ nav>a:not(.btn){display:none}
 .plane{top:.4rem}
 }
 @media(max-width:500px){.top .btn{display:none}.duo>.screen{margin-right:1.5rem}.duo .phone{width:30%;border-width:4px;border-radius:18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plane{animation:none;left:auto;right:3%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plane{animation:none;left:auto;right:3%}footer::before{animation:none}}
