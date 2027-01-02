@@ -20,7 +20,7 @@ test('builds one page per language with canonical and hreflang', async () => {
   try {
     const result = build(dir)
     assert.equal(result.status, 0, result.stderr)
-    for (const [path, lang] of [['index.html', 'en'], ['es/index.html', 'es'], ['fr/index.html', 'fr'], ['ja/index.html', 'ja'], ['zh/index.html', 'zh-Hans']]) {
+    for (const [path, lang] of [['index.html', 'en'], ['es/index.html', 'es'], ['fr/index.html', 'fr'], ['de/index.html', 'de'], ['it/index.html', 'it'], ['pt/index.html', 'pt'], ['ja/index.html', 'ja'], ['zh/index.html', 'zh-Hans']]) {
       const html = await readFile(join(dir, 'dist', path), 'utf8')
       assert.match(html, new RegExp(`<html lang="${lang}">`))
       assert.match(html, /rel="canonical"/)
@@ -39,7 +39,7 @@ test('only the English root redirects by language', async () => {
   try {
     build(dir)
     assert.match(await readFile(join(dir, 'dist/index.html'), 'utf8'), /location\.replace/)
-    for (const path of ['es', 'fr', 'ja', 'zh']) assert.doesNotMatch(await readFile(join(dir, 'dist', path, 'index.html'), 'utf8'), /location\.replace/)
+    for (const path of ['es', 'fr', 'de', 'it', 'pt', 'ja', 'zh']) assert.doesNotMatch(await readFile(join(dir, 'dist', path, 'index.html'), 'utf8'), /location\.replace/)
   } finally {
     await rm(dir, { recursive: true, force: true })
   }
@@ -65,7 +65,7 @@ test('shows What\'s new only with releases and requires every language', async (
   try {
     build(dir)
     assert.doesNotMatch(await readFile(join(dir, 'dist/index.html'), 'utf8'), /id="news"/)
-    const release = { version: '0.28.0', date: '2026-12-01', notes: { en: ['a'], es: ['a'], fr: ['a'], ja: ['a'] } }
+    const release = { version: '0.28.0', date: '2026-12-01', notes: { en: ['a'], es: ['a'], fr: ['a'], de: ['a'], it: ['a'], pt: ['a'], ja: ['a'] } }
     await writeFile(join(dir, 'content/releases/0.28.0.json'), JSON.stringify(release))
     const failed = build(dir)
     assert.notEqual(failed.status, 0)
