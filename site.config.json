@@ -28,6 +28,27 @@
       "og": "fr_FR"
     },
     {
+      "tag": "de",
+      "path": "de",
+      "name": "Deutsch",
+      "short": "DE",
+      "og": "de_DE"
+    },
+    {
+      "tag": "it",
+      "path": "it",
+      "name": "Italiano",
+      "short": "IT",
+      "og": "it_IT"
+    },
+    {
+      "tag": "pt",
+      "path": "pt",
+      "name": "Português",
+      "short": "PT",
+      "og": "pt_PT"
+    },
+    {
       "tag": "ja",
       "path": "ja",
       "name": "日本語",
